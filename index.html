@@ -1,3 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Taxas: Shopee, Mercado Livre, Amazon e TikTok Shop</title>
+    <meta name="description" content="Descubra na hora quanto sobra líquido nas suas vendas online. Compare as taxas da Shopee, Mercado Livre, Amazon e TikTok Shop lado a lado.">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --green: #16a34a;
+            --red: #dc2626;
+        }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.5; }
+        .container { max-width: 900px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 24px; }
+        h1 { font-size: 1.8rem; margin-bottom: 8px; color: #0f172a; }
+        p.subtitle { color: var(--muted); margin-top: 0; }
+        
+        .ad-slot {
+            background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569;
+            text-align: center; padding: 15px; margin: 20px 0; border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .input-box {
+            background: var(--card); padding: 24px; border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 24px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;
+        }
+        .field label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+        .field input {
+            width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+            font-size: 1.1rem; font-weight: bold;
+        }
+        .field input:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+        .card {
+            background: var(--card); padding: 20px; border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border-top: 5px solid #ccc;
+        }
+        .card.shopee { border-top-color: #ee4d2d; }
+        .card.ml { border-top-color: #ffe600; }
+        .card.amazon { border-top-color: #ff9900; }
+        .card.tiktok { border-top-color: #000000; }
+
+        .card h2 { margin: 0 0 12px 0; font-size: 1.25rem; display: flex; justify-content: space-between; align-items: center; }
+        .badge { font-size: 0.75rem; background: #f1f5f9; padding: 4px 8px; border-radius: 4px; color: var(--muted); }
+        .row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem; }
+        .total { border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 12px; font-weight: bold; font-size: 1.15rem; }
+        .profit-pos { color: var(--green); }
+        .profit-neg { color: var(--red); }
+
+        .affiliate-box {
+            background: #eff6ff; border: 1px solid #bfdbfe; padding: 16px; border-radius: 10px;
+            margin-top: 24px; text-align: center;
+        }
+        .affiliate-box a {
+            display: inline-block; background: var(--primary); color: white; text-decoration: none;
+            padding: 10px 20px; border-radius: 6px; font-weight: bold; margin-top: 8px;
+        }
+        footer { text-align: center; margin-top: 40px; font-size: 0.85rem; color: var(--muted); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Calculadora de Taxas de Marketplaces</h1>
+        <p class="subtitle">Compare seu lucro líquido real na Shopee, Mercado Livre, Amazon e TikTok Shop</p>
+    </header>
+
+    <div class="ad-slot">Espaço reservado para Banner de Anúncio (Google AdSense / Monetag)</div>
+
+    <div class="input-box">
+        <div class="field">
+            <label for="preco">Preço de Venda (R$)</label>
+            <input type="number" id="preco" value="100" step="0.01" oninput="calcular()">
+        </div>
+        <div class="field">
+            <label for="custo">Custo do Produto (R$)</label>
             <input type="number" id="custo" value="40" step="0.01" oninput="calcular()">
         </div>
         <div class="field">
@@ -7,7 +94,6 @@
     </div>
 
     <div class="grid">
-        <!-- SHOPEE -->
         <div class="card shopee">
             <h2>Shopee <span class="badge">Frete Grátis Extra</span></h2>
             <div class="row"><span>Comissão (20%):</span> <span id="sh-comissao">R$ 0,00</span></div>
@@ -17,7 +103,6 @@
             <div class="row"><span>Margem Real:</span> <span id="sh-margem">0%</span></div>
         </div>
 
-        <!-- MERCADO LIVRE -->
         <div class="card ml">
             <h2>Mercado Livre <span class="badge">Anúncio Clássico</span></h2>
             <div class="row"><span>Comissão (~14%):</span> <span id="ml-comissao">R$ 0,00</span></div>
@@ -27,7 +112,6 @@
             <div class="row"><span>Margem Real:</span> <span id="ml-margem">0%</span></div>
         </div>
 
-        <!-- AMAZON -->
         <div class="card amazon">
             <h2>Amazon <span class="badge">Plano Profissional</span></h2>
             <div class="row"><span>Comissão (~15%):</span> <span id="am-comissao">R$ 0,00</span></div>
@@ -37,7 +121,6 @@
             <div class="row"><span>Margem Real:</span> <span id="am-margem">0%</span></div>
         </div>
 
-        <!-- TIKTOK SHOP -->
         <div class="card tiktok">
             <h2>TikTok Shop <span class="badge">Padrão</span></h2>
             <div class="row"><span>Comissão (~6% + 2%):</span> <span id="tt-comissao">R$ 0,00</span></div>
@@ -48,14 +131,12 @@
         </div>
     </div>
 
-    <!-- ESPAÇO DE AFILIADO -->
     <div class="affiliate-box">
         <strong>Vende online e ainda imprime etiquetas na folha A4?</strong><br>
         Economize tempo e tinta com uma impressora térmica sem tinta (seu link de afiliado aqui).<br>
         <a href="#" target="_blank">Ver Impressoras Térmicas em Oferta</a>
     </div>
 
-    <!-- ESPAÇO DE ANÚNCIO RODAPÉ -->
     <div class="ad-slot">Espaço reservado para Banner de Anúncio Inferior</div>
 
     <footer>
@@ -86,7 +167,6 @@
         const impPerc = parseFloat(document.getElementById('imposto').value) || 0;
         const valorImposto = preco * (impPerc / 100);
 
-        // 1. Shopee (20% limitado a R$100 de comissão + R$4 fixo)
         let shCom = Math.min(preco * 0.20, 100);
         let shFixa = preco > 0 ? 4.00 : 0;
         let shLucro = preco - custo - valorImposto - shCom - shFixa;
@@ -94,7 +174,6 @@
         document.getElementById('sh-imp').textContent = formatarMoeda(valorImposto);
         atualizarCard('sh', shLucro, preco);
 
-        // 2. Mercado Livre (14% + R$6 se menor que R$79)
         let mlCom = preco * 0.14;
         let mlFixa = (preco > 0 && preco < 79) ? 6.00 : 0;
         let mlLucro = preco - custo - valorImposto - mlCom - mlFixa;
@@ -103,25 +182,16 @@
         document.getElementById('ml-imp').textContent = formatarMoeda(valorImposto);
         atualizarCard('ml', mlLucro, preco);
 
-        // 3. Amazon (15%)
         let amCom = preco * 0.15;
         let amLucro = preco - custo - valorImposto - amCom;
         document.getElementById('am-comissao').textContent = formatarMoeda(amCom);
         document.getElementById('am-imp').textContent = formatarMoeda(valorImposto);
         atualizarCard('am', amLucro, preco);
 
-        // 4. TikTok Shop (8% total + R$2 fixo)
         let ttCom = preco * 0.08;
         let ttFixa = preco > 0 ? 2.00 : 0;
         let ttLucro = preco - custo - valorImposto - ttCom - ttFixa;
         document.getElementById('tt-comissao').textContent = formatarMoeda(ttCom);
         document.getElementById('tt-imp').textContent = formatarMoeda(valorImposto);
         atualizarCard('tt', ttLucro, preco);
-    }
-
-    // Roda ao abrir a página
-    calcular();
-</script>
-
-</body>
-      </html>
+            
