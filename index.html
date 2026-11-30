@@ -150,42 +150,57 @@
 
 <script>
     function formatarMoeda(valor) {
-        return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
+    return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
 
-    function atualizarCard(prefixo, lucro, preco) {
-        const elLucro = document.getElementById(prefixo + '-lucro');
-        const elMargem = document.getElementById(prefixo + '-margem');
-        const margem = preco > 0 ? (lucro / preco) * 100 : 0;
+function atualizarCard(prefixo, lucro, preco) {
+    const elLucro = document.getElementById(prefixo + '-lucro');
+    const elMargem = document.getElementById(prefixo + '-margem');
+    const margem = preco > 0 ? (lucro / preco) * 100 : 0;
 
-        elLucro.textContent = formatarMoeda(lucro);
-        elMargem.textContent = margem.toFixed(1) + '%';
+    elLucro.textContent = formatarMoeda(lucro);
+    elMargem.textContent = margem.toFixed(1) + '%';
 
-        elLucro.className = lucro >= 0 ? 'profit-pos' : 'profit-neg';
-        elMargem.className = lucro >= 0 ? 'profit-pos' : 'profit-neg';
-    }
+    elLucro.className = lucro >= 0 ? 'profit-pos' : 'profit-neg';
+    elMargem.className = lucro >= 0 ? 'profit-pos' : 'profit-neg';
+}
 
-    function calcular() {
-        const preco = parseFloat(document.getElementById('preco').value) || 0;
-        const custo = parseFloat(document.getElementById('custo').value) || 0;
-        const impPerc = parseFloat(document.getElementById('imposto').value) || 0;
-        const valorImposto = preco * (impPerc / 100);
+function calcular() {
+    const preco = parseFloat(document.getElementById('preco').value) || 0;
+    const custo = parseFloat(document.getElementById('custo').value) || 0;
+    const impPerc = parseFloat(document.getElementById('imposto').value) || 0;
+    const valorImposto = preco * (impPerc / 100);
 
-        let shCom = Math.min(preco * 0.20, 100);
-        let shFixa = preco > 0 ? 4.00 : 0;
-        let shLucro = preco - custo - valorImposto - shCom - shFixa;
-        document.getElementById('sh-comissao').textContent = formatarMoeda(shCom);
-        document.getElementById('sh-imp').textContent = formatarMoeda(valorImposto);
-        atualizarCard('sh', shLucro, preco);
+    let shCom = Math.min(preco * 0.20, 100);
+    let shFixa = preco > 0 ? 4.00 : 0;
+    let shLucro = preco - custo - valorImposto - shCom - shFixa;
+    document.getElementById('sh-comissao').textContent = formatarMoeda(shCom);
+    document.getElementById('sh-imp').textContent = formatarMoeda(valorImposto);
+    atualizarCard('sh', shLucro, preco);
 
-        let mlCom = preco * 0.14;
-        let mlFixa = (preco > 0 && preco < 79) ? 6.00 : 0;
-        let mlLucro = preco - custo - valorImposto - mlCom - mlFixa;
-        document.getElementById('ml-comissao').textContent = formatarMoeda(mlCom);
-        document.getElementById('ml-fixa').textContent = formatarMoeda(mlFixa);
-        document.getElementById('ml-imp').textContent = formatarMoeda(valorImposto);
-        atualizarCard('ml', mlLucro, preco);
+    let mlCom = preco * 0.14;
+    let mlFixa = (preco > 0 && preco < 79) ? 6.00 : 0;
+    let mlLucro = preco - custo - valorImposto - mlCom - mlFixa;
+    document.getElementById('ml-comissao').textContent = formatarMoeda(mlCom);
+    document.getElementById('ml-fixa').textContent = formatarMoeda(mlFixa);
+    document.getElementById('ml-imp').textContent = formatarMoeda(valorImposto);
+    atualizarCard('ml', mlLucro, preco);
 
-        let amCom = preco * 0.15;
-        let amLucro = preco - custo - valorImposto - amCom;
-    
+    let amCom = preco * 0.15;
+    let amLucro = preco - custo - valorImposto - amCom;
+    document.getElementById('am-comissao').textContent = formatarMoeda(amCom);
+    document.getElementById('am-imp').textContent = formatarMoeda(valorImposto);
+    atualizarCard('am', amLucro, preco);
+
+    let ttCom = preco * 0.08;
+    let ttFixa = preco > 0 ? 2.00 : 0;
+    let ttLucro = preco - custo - valorImposto - ttCom - ttFixa;
+    document.getElementById('tt-comissao').textContent = formatarMoeda(ttCom);
+    document.getElementById('tt-imp').textContent = formatarMoeda(valorImposto);
+    atualizarCard('tt', ttLucro, preco);
+}
+
+calcular();
+        </script><script data-cfasync="false" src="https://bauval.org/14/759fa0e2778fed9f3ad6ee9882e33226"></script>
+</body>
+</html>
