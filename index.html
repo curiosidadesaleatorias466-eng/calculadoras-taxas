@@ -21,12 +21,6 @@
         header { text-align: center; margin-bottom: 24px; }
         h1 { font-size: 1.8rem; margin-bottom: 8px; color: #0f172a; }
         p.subtitle { color: var(--muted); margin-top: 0; }
-        
-        .ad-slot {
-            background: #e2e8f0; border: 1px dashed #94a3b8; color: #475569;
-            text-align: center; padding: 15px; margin: 20px 0; border-radius: 8px;
-            font-size: 0.85rem;
-        }
 
         .input-box {
             background: var(--card); padding: 24px; border-radius: 12px;
@@ -65,7 +59,15 @@
             display: inline-block; background: var(--primary); color: white; text-decoration: none;
             padding: 10px 20px; border-radius: 6px; font-weight: bold; margin-top: 8px;
         }
-        footer { text-align: center; margin-top: 40px; font-size: 0.85rem; color: var(--muted); }
+
+        .seo-content {
+            background: var(--card); padding: 24px; border-radius: 12px;
+            margin-top: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+        .seo-content h3 { margin-top: 0; color: #0f172a; }
+        .seo-content p { color: var(--muted); font-size: 0.95rem; }
+
+        footer { text-align: center; margin-top: 40px; font-size: 0.85rem; color: var(--muted); padding-bottom: 60px; }
     </style>
 </head>
 <body>
@@ -75,8 +77,6 @@
         <h1>Calculadora de Taxas de Marketplaces</h1>
         <p class="subtitle">Compare seu lucro líquido real na Shopee, Mercado Livre, Amazon e TikTok Shop</p>
     </header>
-
-    <div class="ad-slot">Espaço reservado para Banner de Anúncio (Google AdSense / Monetag)</div>
 
     <div class="input-box">
         <div class="field">
@@ -133,11 +133,15 @@
 
     <div class="affiliate-box">
         <strong>Vende online e ainda imprime etiquetas na folha A4?</strong><br>
-        Economize tempo e tinta com uma impressora térmica sem tinta (seu link de afiliado aqui).<br>
-        <a href="#" target="_blank">Ver Impressoras Térmicas em Oferta</a>
+        Economize tempo e tinta com uma impressora térmica sem tinta.<br>
+        <a href="https://shopee.com.br" target="_blank" rel="noopener">Ver Impressoras Térmicas em Oferta</a>
     </div>
 
-    <div class="ad-slot">Espaço reservado para Banner de Anúncio Inferior</div>
+    <div class="seo-content">
+        <h3>Como calcular o preço de venda nos marketplaces sem ter prejuízo?</h3>
+        <p>Vender na internet exige atenção às taxas de intermediação e custos fixos por pedido. Enquanto a Shopee cobra comissão padrão somada à taxa fixa por item vendido, o Mercado Livre aplica tarifas variáveis por categoria e custo fixo para produtos abaixo de R$ 79,00.</p>
+        <p>Use esta calculadora gratuita sempre que for cadastrar um novo produto para comparar onde sua margem líquida é maior antes de definir o preço final.</p>
+    </div>
 
     <footer>
         *Valores estimados com base nas tarifas médias padrão das plataformas. Sempre confira a categoria exata do seu produto.
@@ -184,14 +188,4 @@
 
         let amCom = preco * 0.15;
         let amLucro = preco - custo - valorImposto - amCom;
-        document.getElementById('am-comissao').textContent = formatarMoeda(amCom);
-        document.getElementById('am-imp').textContent = formatarMoeda(valorImposto);
-        atualizarCard('am', amLucro, preco);
-
-        let ttCom = preco * 0.08;
-        let ttFixa = preco > 0 ? 2.00 : 0;
-        let ttLucro = preco - custo - valorImposto - ttCom - ttFixa;
-        document.getElementById('tt-comissao').textContent = formatarMoeda(ttCom);
-        document.getElementById('tt-imp').textContent = formatarMoeda(valorImposto);
-        atualizarCard('tt', ttLucro, preco);
-            
+    
