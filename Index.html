@@ -1,0 +1,127 @@
+            <input type="number" id="custo" value="40" step="0.01" oninput="calcular()">
+        </div>
+        <div class="field">
+            <label for="imposto">Imposto / Nota Fiscal (%)</label>
+            <input type="number" id="imposto" value="6" step="0.1" oninput="calcular()">
+        </div>
+    </div>
+
+    <div class="grid">
+        <!-- SHOPEE -->
+        <div class="card shopee">
+            <h2>Shopee <span class="badge">Frete Grátis Extra</span></h2>
+            <div class="row"><span>Comissão (20%):</span> <span id="sh-comissao">R$ 0,00</span></div>
+            <div class="row"><span>Taxa Fixa por Item:</span> <span>R$ 4,00</span></div>
+            <div class="row"><span>Impostos:</span> <span id="sh-imp">R$ 0,00</span></div>
+            <div class="row total"><span>Lucro Líquido:</span> <span id="sh-lucro">R$ 0,00</span></div>
+            <div class="row"><span>Margem Real:</span> <span id="sh-margem">0%</span></div>
+        </div>
+
+        <!-- MERCADO LIVRE -->
+        <div class="card ml">
+            <h2>Mercado Livre <span class="badge">Anúncio Clássico</span></h2>
+            <div class="row"><span>Comissão (~14%):</span> <span id="ml-comissao">R$ 0,00</span></div>
+            <div class="row"><span>Taxa Fixa (&lt; R$79):</span> <span id="ml-fixa">R$ 0,00</span></div>
+            <div class="row"><span>Impostos:</span> <span id="ml-imp">R$ 0,00</span></div>
+            <div class="row total"><span>Lucro Líquido:</span> <span id="ml-lucro">R$ 0,00</span></div>
+            <div class="row"><span>Margem Real:</span> <span id="ml-margem">0%</span></div>
+        </div>
+
+        <!-- AMAZON -->
+        <div class="card amazon">
+            <h2>Amazon <span class="badge">Plano Profissional</span></h2>
+            <div class="row"><span>Comissão (~15%):</span> <span id="am-comissao">R$ 0,00</span></div>
+            <div class="row"><span>Taxa Fixa:</span> <span>R$ 0,00</span></div>
+            <div class="row"><span>Impostos:</span> <span id="am-imp">R$ 0,00</span></div>
+            <div class="row total"><span>Lucro Líquido:</span> <span id="am-lucro">R$ 0,00</span></div>
+            <div class="row"><span>Margem Real:</span> <span id="am-margem">0%</span></div>
+        </div>
+
+        <!-- TIKTOK SHOP -->
+        <div class="card tiktok">
+            <h2>TikTok Shop <span class="badge">Padrão</span></h2>
+            <div class="row"><span>Comissão (~6% + 2%):</span> <span id="tt-comissao">R$ 0,00</span></div>
+            <div class="row"><span>Taxa Fixa:</span> <span>R$ 2,00</span></div>
+            <div class="row"><span>Impostos:</span> <span id="tt-imp">R$ 0,00</span></div>
+            <div class="row total"><span>Lucro Líquido:</span> <span id="tt-lucro">R$ 0,00</span></div>
+            <div class="row"><span>Margem Real:</span> <span id="tt-margem">0%</span></div>
+        </div>
+    </div>
+
+    <!-- ESPAÇO DE AFILIADO -->
+    <div class="affiliate-box">
+        <strong>Vende online e ainda imprime etiquetas na folha A4?</strong><br>
+        Economize tempo e tinta com uma impressora térmica sem tinta (seu link de afiliado aqui).<br>
+        <a href="#" target="_blank">Ver Impressoras Térmicas em Oferta</a>
+    </div>
+
+    <!-- ESPAÇO DE ANÚNCIO RODAPÉ -->
+    <div class="ad-slot">Espaço reservado para Banner de Anúncio Inferior</div>
+
+    <footer>
+        *Valores estimados com base nas tarifas médias padrão das plataformas. Sempre confira a categoria exata do seu produto.
+    </footer>
+</div>
+
+<script>
+    function formatarMoeda(valor) {
+        return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function atualizarCard(prefixo, lucro, preco) {
+        const elLucro = document.getElementById(prefixo + '-lucro');
+        const elMargem = document.getElementById(prefixo + '-margem');
+        const margem = preco > 0 ? (lucro / preco) * 100 : 0;
+
+        elLucro.textContent = formatarMoeda(lucro);
+        elMargem.textContent = margem.toFixed(1) + '%';
+
+        elLucro.className = lucro >= 0 ? 'profit-pos' : 'profit-neg';
+        elMargem.className = lucro >= 0 ? 'profit-pos' : 'profit-neg';
+    }
+
+    function calcular() {
+        const preco = parseFloat(document.getElementById('preco').value) || 0;
+        const custo = parseFloat(document.getElementById('custo').value) || 0;
+        const impPerc = parseFloat(document.getElementById('imposto').value) || 0;
+        const valorImposto = preco * (impPerc / 100);
+
+        // 1. Shopee (20% limitado a R$100 de comissão + R$4 fixo)
+        let shCom = Math.min(preco * 0.20, 100);
+        let shFixa = preco > 0 ? 4.00 : 0;
+        let shLucro = preco - custo - valorImposto - shCom - shFixa;
+        document.getElementById('sh-comissao').textContent = formatarMoeda(shCom);
+        document.getElementById('sh-imp').textContent = formatarMoeda(valorImposto);
+        atualizarCard('sh', shLucro, preco);
+
+        // 2. Mercado Livre (14% + R$6 se menor que R$79)
+        let mlCom = preco * 0.14;
+        let mlFixa = (preco > 0 && preco < 79) ? 6.00 : 0;
+        let mlLucro = preco - custo - valorImposto - mlCom - mlFixa;
+        document.getElementById('ml-comissao').textContent = formatarMoeda(mlCom);
+        document.getElementById('ml-fixa').textContent = formatarMoeda(mlFixa);
+        document.getElementById('ml-imp').textContent = formatarMoeda(valorImposto);
+        atualizarCard('ml', mlLucro, preco);
+
+        // 3. Amazon (15%)
+        let amCom = preco * 0.15;
+        let amLucro = preco - custo - valorImposto - amCom;
+        document.getElementById('am-comissao').textContent = formatarMoeda(amCom);
+        document.getElementById('am-imp').textContent = formatarMoeda(valorImposto);
+        atualizarCard('am', amLucro, preco);
+
+        // 4. TikTok Shop (8% total + R$2 fixo)
+        let ttCom = preco * 0.08;
+        let ttFixa = preco > 0 ? 2.00 : 0;
+        let ttLucro = preco - custo - valorImposto - ttCom - ttFixa;
+        document.getElementById('tt-comissao').textContent = formatarMoeda(ttCom);
+        document.getElementById('tt-imp').textContent = formatarMoeda(valorImposto);
+        atualizarCard('tt', ttLucro, preco);
+    }
+
+    // Roda ao abrir a página
+    calcular();
+</script>
+
+</body>
+      </html>
