@@ -58,32 +58,32 @@ footer{text-align:center;margin-top:40px;font-size:.85rem;color:var(--muted)}
 <div class="grid">
 <div class="card shopee" id="card-sh">
 <h2>Shopee <span class="badge">Frete Grátis</span></h2>
-<div class="line"><span>Comissão (20%):</span><span id="sh-comissao"></span></div>
-<div class="line"><span>Taxa Fixa por Item:</span><span id="sh-fixa"></span></div>
+<div class="line"><span id="sh-lbl-com">Comissão:</span><span id="sh-comissao"></span></div>
+<div class="line"><span id="sh-lbl-fixa">Taxa Fixa:</span><span id="sh-fixa"></span></div>
 <div class="line"><span>Impostos:</span><span id="sh-imp"></span></div>
 <div class="line total"><span>Lucro:</span><span id="sh-lucro"></span></div>
 <div class="line"><span>Margem Real:</span><span id="sh-margem"></span></div>
 </div>
 <div class="card ml" id="card-ml">
 <h2>Mercado Livre <span class="badge">Anúncio Clássico</span></h2>
-<div class="line"><span>Comissão (~14%):</span><span id="ml-comissao"></span></div>
-<div class="line"><span>Taxa Fixa (abaixo de R$ 79):</span><span id="ml-fixa"></span></div>
+<div class="line"><span id="ml-lbl-com">Comissão:</span><span id="ml-comissao"></span></div>
+<div class="line"><span id="ml-lbl-fixa">Taxa Fixa:</span><span id="ml-fixa"></span></div>
 <div class="line"><span>Impostos:</span><span id="ml-imp"></span></div>
 <div class="line total"><span>Lucro:</span><span id="ml-lucro"></span></div>
 <div class="line"><span>Margem Real:</span><span id="ml-margem"></span></div>
 </div>
 <div class="card amazon" id="card-am">
 <h2>Amazon <span class="badge">Plano Profissional</span></h2>
-<div class="line"><span>Comissão (~15%):</span><span id="am-comissao"></span></div>
-<div class="line"><span>Taxa Fixa:</span><span id="am-fixa"></span></div>
+<div class="line"><span id="am-lbl-com">Comissão:</span><span id="am-comissao"></span></div>
+<div class="line"><span id="am-lbl-fixa">Taxa Fixa:</span><span id="am-fixa"></span></div>
 <div class="line"><span>Impostos:</span><span id="am-imp"></span></div>
 <div class="line total"><span>Lucro:</span><span id="am-lucro"></span></div>
 <div class="line"><span>Margem Real:</span><span id="am-margem"></span></div>
 </div>
 <div class="card tiktok" id="card-tt">
 <h2>TikTok Shop <span class="badge">Padrão</span></h2>
-<div class="line"><span>Comissão (6% + 2%):</span><span id="tt-comissao"></span></div>
-<div class="line"><span>Taxa Fixa:</span><span id="tt-fixa"></span></div>
+<div class="line"><span id="tt-lbl-com">Comissão:</span><span id="tt-comissao"></span></div>
+<div class="line"><span id="tt-lbl-fixa">Taxa Fixa:</span><span id="tt-fixa"></span></div>
 <div class="line"><span>Impostos:</span><span id="tt-imp"></span></div>
 <div class="line total"><span>Lucro:</span><span id="tt-lucro"></span></div>
 <div class="line"><span>Margem Real:</span><span id="tt-margem"></span></div>
@@ -97,7 +97,7 @@ footer{text-align:center;margin-top:40px;font-size:.85rem;color:var(--muted)}
 <p class="hint">Deixe vazio para escolher o contato no próprio WhatsApp.</p>
 </div>
 <button type="button" class="btn btn-wa" onclick="enviarWhatsApp()">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.43 9.43 0 1 1 7.99 4.42zm8.03-17.46A11.32 11.32 0 0 0 12.04.72C5.78.72.68 5.82.68 12.08c0 2 .52 3.96 1.52 5.68L.58 23.28l5.65-1.48a11.33 11.33 0 0 0 5.8 1.48h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03z"/></svg>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.250-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.43 9.43 0 1 1 7.99 4.42zm8.030-17.46A11.32 11.32 0 0 0 12.04.72C5.78.72.68 5.82.68 12.08c0 2 .52 3.96 1.52 5.68L.58 23.28l5.65-1.48a11.33 11.33 0 0 0 5.8 1.48h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03z"/></svg>
 Enviar cálculo pelo WhatsApp
 </button>
 <button type="button" id="btn-copy" class="btn btn-copy" onclick="copiarCalculo()">Copiar Resultado do Cálculo</button>
@@ -113,9 +113,10 @@ Economize tempo e tinta com uma impressora térmica sem tinta.<br>
 <h3>Como calcular o preço de venda nos marketplaces sem ter prejuízo?</h3>
 <p>Vender na internet exige atenção às tarifas de intermediação, custos fixos por pedido e impostos para não acabar pagando para vender. Cada plataforma possui regras próprias que impactam diretamente a sua margem líquida:</p>
 <ul>
-<li><strong>Shopee:</strong> Cobra comissão de 20% (com programa de Frete Grátis) mais taxa fixa de R$ 4,50 por item vendido.</li>
-<li><strong>Mercado Livre:</strong> Aplica comissão variável por categoria (média de 14% no anúncio Clássico), além de custo fixo de R$ 6,00 por unidade para itens abaixo de R$ 79,00.</li>
-<li><strong>Amazon e TikTok Shop:</strong> Trabalham com comissões competitivas (cerca de 15% na Amazon e a partir de 6% + 2% no TikTok Shop), sendo ótimas opções para aumentar seu lucro.</li>
+<li><strong>Shopee:</strong> até R$ 79,99 cobra 20% de comissão + R$ 4,50 por item. A partir de R$ 80, cobra 14% + taxa fixa de R$ 16 (até R$ 99,99), R$ 20 (até R$ 199,99) ou R$ 26 (R$ 200 ou mais).</li>
+<li><strong>Mercado Livre:</strong> comissão de 10% a 14% no anúncio Clássico, conforme a categoria. Abaixo de R$ 79 pode haver um custo por unidade, que depende do peso e da forma de envio.</li>
+<li><strong>Amazon:</strong> comissão de 10% a 15% por categoria. No plano Profissional há mensalidade de R$ 19, e produtos de R$ 40 a R$ 10.000 entram no Mais Vantagens (2,5%).</li>
+<li><strong>TikTok Shop:</strong> abaixo de R$ 50 cobra 10% + R$ 4 por item; a partir de R$ 50, 6% + R$ 6. Quem está no programa de frete paga mais 6% (até R$ 50 por item).</li>
 </ul>
 <p>Use esta calculadora gratuita sempre que for cadastrar um novo produto ou montar kits para comparar onde sua margem líquida é maior antes de definir o preço final.</p>
 </div>
@@ -126,10 +127,22 @@ Economize tempo e tinta com uma impressora térmica sem tinta.<br>
 <script>
 // Regras de cada marketplace: ajuste aqui quando as taxas mudarem
 const MARKETS = [
-  { id:'sh', nome:'Shopee',        comissao:0.20, fixa:()=>4.50 },
-  { id:'ml', nome:'Mercado Livre', comissao:0.14, fixa:p=> p < 79 ? 6.00 : 0 },
-  { id:'am', nome:'Amazon',        comissao:0.15, fixa:()=>0 },
-  { id:'tt', nome:'TikTok Shop',   comissao:0.08, fixa:()=>2.00 }
+  { id:'sh', nome:'Shopee',
+    comissao:p=> p<80 ? 0.20 : 0.14,
+    fixa:p=> p<9 ? p/2 : p<80 ? 4.50 : p<100 ? 16 : p<200 ? 20 : 26,
+    lblFixa:()=>'Taxa fixa por item:' },
+  { id:'ml', nome:'Mercado Livre',
+    comissao:()=>0.14,
+    fixa:p=> p<79 ? 6.00 : 0,
+    lblFixa:p=> p<79 ? 'Custo por unidade (estimado):' : 'Custo por unidade:' },
+  { id:'am', nome:'Amazon',
+    comissao:()=>0.15,
+    fixa:p=> (p>=40 && p<=10000) ? p*0.025 : 0,
+    lblFixa:()=>'Mais Vantagens (2,5%):' },
+  { id:'tt', nome:'TikTok Shop',
+    comissao:p=> (p<50 ? 0.10 : 0.06) + (p>0 ? Math.min(p*0.06,50)/p : 0),
+    fixa:p=> p<50 ? 4.00 : 6.00,
+    lblFixa:()=>'Taxa por item:' }
 ];
 let ultimo = [];
 
@@ -141,10 +154,12 @@ function setText(id,t,cls){ const el=document.getElementById(id); el.textContent
 function calc(){
   const preco=num('preco'), custo=num('custo'), imp=num('imposto')/100;
   ultimo = MARKETS.map(m=>{
-    const comissao=preco*m.comissao, fixa=m.fixa(preco), impostos=preco*imp;
+    const taxa=m.comissao(preco), comissao=preco*taxa, fixa=m.fixa(preco), impostos=preco*imp;
     const lucro=preco-custo-comissao-fixa-impostos;
     const margem= preco>0 ? lucro/preco*100 : 0;
     const cls = lucro>=0 ? 'profit-pos' : 'profit-neg';
+    setText(m.id+'-lbl-com','Comissão ('+formatPct(taxa*100)+'):');
+    setText(m.id+'-lbl-fixa',m.lblFixa(preco));
     setText(m.id+'-comissao',formatMoney(comissao));
     setText(m.id+'-fixa',formatMoney(fixa));
     setText(m.id+'-imp',formatMoney(impostos));
