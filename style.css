@@ -1,0 +1,42 @@
+:root{--p:#4f46e5;--p2:#7c3aed;--bg:#f5f6fb;--card:#fff;--t:#0f172a;--m:#64748b;--g:#16a34a;--r:#dc2626;--wa:#25d366;--b:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t);line-height:1.55}
+a{color:var(--p)}.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+nav{background:#fff;border-bottom:1px solid var(--b);position:sticky;top:0;z-index:10}
+nav .wrap{display:flex;align-items:center;gap:14px;overflow-x:auto;white-space:nowrap;padding-top:12px;padding-bottom:12px}
+nav .logo{font-weight:800;color:var(--t);text-decoration:none;margin-right:auto}nav .logo span{color:var(--p)}
+nav a.l{color:var(--m);text-decoration:none;font-size:.9rem;font-weight:600}nav a.l:hover{color:var(--p)}
+.hero{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:36px 0 70px;text-align:center}
+.hero h1{margin:8px 0;font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.2}.hero p{margin:0 auto;max-width:620px;opacity:.9}
+.upd{display:inline-block;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:99px;font-size:.8rem;font-weight:600}
+main{margin-top:-46px}.box{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 10px 30px -12px rgba(15,23,42,.18);margin-bottom:20px}
+.tabs{display:flex;gap:6px;background:#eef0f7;padding:5px;border-radius:12px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:none;padding:10px 6px;border-radius:9px;font-weight:700;color:var(--m);cursor:pointer;font-size:.9rem}
+.tabs button.on{background:#fff;color:var(--p);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.f label{display:block;font-size:.82rem;font-weight:700;color:var(--m);margin-bottom:5px}
+.f input{width:100%;padding:12px;border:1.5px solid var(--b);border-radius:10px;font-size:1.1rem;font-weight:700;color:var(--t);background:#fff}
+.f input:focus{outline:none;border-color:var(--p)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:16px;border:1.5px solid var(--b);border-top:5px solid #ccc;position:relative}
+.card.best{border-color:var(--g);box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.card.best:after{content:"Mais lucro";position:absolute;top:-12px;right:12px;background:var(--g);color:#fff;font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:99px}
+.sh{border-top-color:#ee4d2d}.ml{border-top-color:#ffd400}.am{border-top-color:#ff9900}.tt{border-top-color:#111}
+.card h3{margin:0 0 10px;font-size:1.1rem}.ln{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;margin-bottom:6px;color:var(--m)}
+.ln b{color:var(--t);font-weight:600}.tot{border-top:1px dashed var(--b);padding-top:10px;margin-top:10px;font-size:1.05rem}.tot b{font-weight:800}
+.big{font-size:1.5rem;font-weight:800;color:var(--t)}
+.pos{color:var(--g)!important}.neg{color:var(--r)!important}
+.share{display:flex;flex-direction:column;gap:10px;align-items:stretch;max-width:420px;margin:0 auto}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;padding:14px;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;text-decoration:none}
+.wa{background:var(--wa);color:#fff}.dark{background:var(--t);color:#fff}.pri{background:var(--p);color:#fff}
+.hint{font-size:.8rem;color:var(--m);margin:4px 0 0}
+.aff{background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1px solid #c7d2fe;text-align:center}
+.aff a{display:inline-block;margin-top:10px}
+article h2{font-size:1.3rem;margin-top:0}article h3{font-size:1.05rem;margin-bottom:4px}article p,article li{color:#334155}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:9px;border-bottom:1px solid var(--b);text-align:left}th{background:#f8fafc}
+.tblw{overflow-x:auto}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.links a{display:block;padding:14px;border:1.5px solid var(--b);border-radius:12px;text-decoration:none;color:var(--t);font-weight:700;background:#fff}
+.links a small{display:block;color:var(--m);font-weight:400}
+details{border-bottom:1px solid var(--b);padding:10px 0}summary{font-weight:700;cursor:pointer}
+footer{text-align:center;color:var(--m);font-size:.82rem;padding:30px 16px}footer a{color:var(--m);margin:0 6px}
+.hide{display:none}
