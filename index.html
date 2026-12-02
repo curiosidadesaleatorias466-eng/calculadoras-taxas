@@ -113,43 +113,43 @@
     <div class="grid">
         <div class="card shopee">
             <h2>Shopee <span class="badge">Frete Grátis</span></h2>
-            <div class="line"><span>Comissão (20%):</span> <span id="sh-comissao">R$ 0,00</span></div>
+            <div class="line"><span>Comissão (20%):</span> <span id="sh-comissao">R$ 20,00</span></div>
             <div class="line"><span>Taxa Fixa por Item:</span> <span id="sh-fixa">R$ 4,50</span></div>
-            <div class="line"><span>Impostos:</span> <span id="sh-imp">R$ 0,00</span></div>
-            <div class="line total"><span>Lucro:</span> <span id="sh-lucro">R$ 0,00</span></div>
-            <div class="line"><span>Margem Real:</span> <span id="sh-margem">0%</span></div>
+            <div class="line"><span>Impostos:</span> <span id="sh-imp">R$ 6,00</span></div>
+            <div class="line total"><span>Lucro:</span> <span id="sh-lucro" class="profit-pos">R$ 29,50</span></div>
+            <div class="line"><span>Margem Real:</span> <span id="sh-margem" class="profit-pos">29.5%</span></div>
         </div>
 
         <div class="card ml">
             <h2>Mercado Livre <span class="badge">Anúncio Clássico</span></h2>
-            <div class="line"><span>Comissão (~14%):</span> <span id="ml-comissao">R$ 0,00</span></div>
+            <div class="line"><span>Comissão (~14%):</span> <span id="ml-comissao">R$ 14,00</span></div>
             <div class="line"><span>Taxa Fixa (< R$79):</span> <span id="ml-fixa">R$ 0,00</span></div>
-            <div class="line"><span>Impostos:</span> <span id="ml-imp">R$ 0,00</span></div>
-            <div class="line total"><span>Lucro:</span> <span id="ml-lucro">R$ 0,00</span></div>
-            <div class="line"><span>Margem Real:</span> <span id="ml-margem">0%</span></div>
+            <div class="line"><span>Impostos:</span> <span id="ml-imp">R$ 6,00</span></div>
+            <div class="line total"><span>Lucro:</span> <span id="ml-lucro" class="profit-pos">R$ 40,00</span></div>
+            <div class="line"><span>Margem Real:</span> <span id="ml-margem" class="profit-pos">40.0%</span></div>
         </div>
 
         <div class="card amazon">
             <h2>Amazon <span class="badge">Plano Profissional</span></h2>
-            <div class="line"><span>Comissão (~15%):</span> <span id="am-comissao">R$ 0,00</span></div>
+            <div class="line"><span>Comissão (~15%):</span> <span id="am-comissao">R$ 15,00</span></div>
             <div class="line"><span>Taxa Fixa:</span> <span>R$ 0,00</span></div>
-            <div class="line"><span>Impostos:</span> <span id="am-imp">R$ 0,00</span></div>
-            <div class="line total"><span>Lucro:</span> <span id="am-lucro">R$ 0,00</span></div>
-            <div class="line"><span>Margem Real:</span> <span id="am-margem">0%</span></div>
+            <div class="line"><span>Impostos:</span> <span id="am-imp">R$ 6,00</span></div>
+            <div class="line total"><span>Lucro:</span> <span id="am-lucro" class="profit-pos">R$ 39,00</span></div>
+            <div class="line"><span>Margem Real:</span> <span id="am-margem" class="profit-pos">39.0%</span></div>
         </div>
 
         <div class="card tiktok">
             <h2>TikTok Shop <span class="badge">Padrão</span></h2>
-            <div class="line"><span>Comissão (~6% + 2%):</span> <span id="tt-comissao">R$ 0,00</span></div>
+            <div class="line"><span>Comissão (~6% + 2%):</span> <span id="tt-comissao">R$ 8,00</span></div>
             <div class="line"><span>Taxa Fixa:</span> <span id="tt-fixa">R$ 2,00</span></div>
-            <div class="line"><span>Impostos:</span> <span id="tt-imp">R$ 0,00</span></div>
-            <div class="line total"><span>Lucro:</span> <span id="tt-lucro">R$ 0,00</span></div>
-            <div class="line"><span>Margem Real:</span> <span id="tt-margem">0%</span></div>
+            <div class="line"><span>Impostos:</span> <span id="tt-imp">R$ 6,00</span></div>
+            <div class="line total"><span>Lucro:</span> <span id="tt-lucro" class="profit-pos">R$ 44,00</span></div>
+            <div class="line"><span>Margem Real:</span> <span id="tt-margem" class="profit-pos">44.0%</span></div>
         </div>
     </div>
 
     <div class="share-box">
-        <a id="btn-wpp" class="btn-whatsapp" href="https://wa.me" target="_blank" rel="noopener">
+        <a id="btn-wpp" class="btn-whatsapp" href="https://whatsapp.com">
             Compartilhar Cálculo no WhatsApp
         </a>
     </div>
@@ -177,10 +177,4 @@
 </div>
 
 <script>
-    function formatMoney(val) {
-        return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
-
-    function updateCard(prefix, profit, price) {
-        const elProfit = document.getElementById(prefix + '-lucro');
     
