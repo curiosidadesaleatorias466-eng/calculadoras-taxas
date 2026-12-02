@@ -59,9 +59,9 @@
         }
         .btn-whatsapp {
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            background-color: var(--whatsapp); color: #ffffff; border: none;
+            background-color: var(--whatsapp); color: #ffffff; text-decoration: none;
             padding: 14px 24px; border-radius: 8px; font-size: 1rem; font-weight: bold;
-            cursor: pointer; box-shadow: 0 4px 6px -1px rgba(37, 211, 102, 0.3);
+            box-shadow: 0 4px 6px -1px rgba(37, 211, 102, 0.3);
             transition: opacity 0.2s;
         }
         .btn-whatsapp:hover { opacity: 0.9; }
@@ -149,9 +149,9 @@
     </div>
 
     <div class="share-box">
-        <button class="btn-whatsapp" onclick="shareWhatsApp()">
+        <a id="btn-wpp" class="btn-whatsapp" href="https://wa.me" target="_blank" rel="noopener">
             Compartilhar Cálculo no WhatsApp
-        </button>
+        </a>
     </div>
 
     <div class="affiliate-box">
@@ -183,5 +183,4 @@
 
     function updateCard(prefix, profit, price) {
         const elProfit = document.getElementById(prefix + '-lucro');
-        const elMargin = document.getElementById(prefix + '-margem');
     
