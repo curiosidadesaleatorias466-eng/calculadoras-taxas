@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta name="google-site-verification" content="7qlH9foJFJlj0GFylaWodsIbcXklB98Oit8bKY0dDjo" />
+    <meta name="google-site-verification" content="7qlH9foJFJlj0GfylaWodsIbc0xlB980it8bKYOdDjo"/>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Taxas: Shopee, Mercado Livre, Amazon e TikTok Shop</title>
-    <meta name="description" content="Descubra na hora quanto sobra líquido nas suas vendas online. Compare as taxas da Shopee, Mercado Livre, Amazon e TikTok Shop lado a lado.">
+    <title>Calculadora de Taxas Shopee, Mercado Livre, Amazon e TikTok Shop (2026)</title>
+    <meta name="description" content="Calcule grátis seu lucro líquido real e compare as taxas atualizadas da Shopee, Mercado Livre, Amazon e TikTok Shop em segundos. Descubra onde você ganha mais!">
     <style>
         :root {
             --primary: #2563eb;
@@ -15,6 +15,7 @@
             --muted: #64748b;
             --green: #16a34a;
             --red: #dc2626;
+            --whatsapp: #25d366;
         }
         * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.5; }
@@ -22,7 +23,7 @@
         header { text-align: center; margin-bottom: 24px; }
         h1 { font-size: 1.8rem; margin-bottom: 8px; color: #0f172a; }
         p.subtitle { color: var(--muted); margin-top: 0; }
-
+        
         .input-box {
             background: var(--card); padding: 24px; border-radius: 12px;
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 24px;
@@ -34,7 +35,7 @@
             font-size: 1.1rem; font-weight: bold;
         }
         .field input:focus { outline: 2px solid var(--primary); border-color: transparent; }
-
+        
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
         .card {
             background: var(--card); padding: 20px; border-radius: 12px;
@@ -44,13 +45,26 @@
         .card.ml { border-top-color: #ffe600; }
         .card.amazon { border-top-color: #ff9900; }
         .card.tiktok { border-top-color: #000000; }
-
+        
         .card h2 { margin: 0 0 12px 0; font-size: 1.25rem; display: flex; justify-content: space-between; align-items: center; }
-        .badge { font-size: 0.75rem; background: #f1f5f9; padding: 4px 8px; border-radius: 4px; color: var(--muted); }
-        .row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem; }
-        .total { border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 12px; font-weight: bold; font-size: 1.15rem; }
+        .badge { font-size: 0.75rem; background: #f1f5f9; padding: 4px 8px; border-radius: 4px; color: var(--muted); font-weight: normal; }
+        .line { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem; }
+        .total { border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 12px; font-weight: bold; font-size: 1.1rem; }
         .profit-pos { color: var(--green); }
         .profit-neg { color: var(--red); }
+
+        .share-box {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .btn-whatsapp {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            background-color: var(--whatsapp); color: #ffffff; border: none;
+            padding: 14px 24px; border-radius: 8px; font-size: 1rem; font-weight: bold;
+            cursor: pointer; box-shadow: 0 4px 6px -1px rgba(37, 211, 102, 0.3);
+            transition: opacity 0.2s;
+        }
+        .btn-whatsapp:hover { opacity: 0.9; }
 
         .affiliate-box {
             background: #eff6ff; border: 1px solid #bfdbfe; padding: 16px; border-radius: 10px;
@@ -58,7 +72,7 @@
         }
         .affiliate-box a {
             display: inline-block; background: var(--primary); color: white; text-decoration: none;
-            padding: 10px 20px; border-radius: 6px; font-weight: bold; margin-top: 8px;
+            font-weight: bold; padding: 10px 20px; border-radius: 6px; margin-top: 8px;
         }
 
         .seo-content {
@@ -66,70 +80,78 @@
             margin-top: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
         }
         .seo-content h3 { margin-top: 0; color: #0f172a; }
-        .seo-content p { color: var(--muted); font-size: 0.95rem; }
+        .seo-content p, .seo-content li { color: var(--muted); font-size: 0.95rem; }
+        .seo-content ul { padding-left: 20px; margin-bottom: 12px; }
+        .seo-content li { margin-bottom: 8px; }
 
-        footer { text-align: center; margin-top: 40px; font-size: 0.85rem; color: var(--muted); padding-bottom: 60px; }
+        footer { text-align: center; margin-top: 40px; font-size: 0.85rem; color: var(--muted); }
     </style>
 </head>
 <body>
 
 <div class="container">
     <header>
-        <h1>Calculadora de Taxas de Marketplaces</h1>
-        <p class="subtitle">Compare seu lucro líquido real na Shopee, Mercado Livre, Amazon e TikTok Shop</p>
+        <h1>Calculadora de Taxas de Marketplaces 2026</h1>
+        <p class="subtitle">Descubra seu lucro líquido real e compare comissões, taxas fixas e impostos na Shopee, Mercado Livre, Amazon e TikTok Shop.</p>
     </header>
 
     <div class="input-box">
         <div class="field">
             <label for="preco">Preço de Venda (R$)</label>
-            <input type="number" id="preco" value="100" step="0.01" oninput="calcular()">
+            <input type="number" id="preco" value="100" step="0.01" oninput="calc()">
         </div>
         <div class="field">
             <label for="custo">Custo do Produto (R$)</label>
-            <input type="number" id="custo" value="40" step="0.01" oninput="calcular()">
+            <input type="number" id="custo" value="40" step="0.01" oninput="calc()">
         </div>
         <div class="field">
             <label for="imposto">Imposto / Nota Fiscal (%)</label>
-            <input type="number" id="imposto" value="6" step="0.1" oninput="calcular()">
+            <input type="number" id="imposto" value="6" step="0.1" oninput="calc()">
         </div>
     </div>
 
     <div class="grid">
         <div class="card shopee">
-            <h2>Shopee <span class="badge">Frete Grátis Extra</span></h2>
-            <div class="row"><span>Comissão (20%):</span> <span id="sh-comissao">R$ 0,00</span></div>
-            <div class="row"><span>Taxa Fixa por Item:</span> <span>R$ 4,00</span></div>
-            <div class="row"><span>Impostos:</span> <span id="sh-imp">R$ 0,00</span></div>
-            <div class="row total"><span>Lucro Líquido:</span> <span id="sh-lucro">R$ 0,00</span></div>
-            <div class="row"><span>Margem Real:</span> <span id="sh-margem">0%</span></div>
+            <h2>Shopee <span class="badge">Frete Grátis</span></h2>
+            <div class="line"><span>Comissão (20%):</span> <span id="sh-comissao">R$ 0,00</span></div>
+            <div class="line"><span>Taxa Fixa por Item:</span> <span id="sh-fixa">R$ 4,50</span></div>
+            <div class="line"><span>Impostos:</span> <span id="sh-imp">R$ 0,00</span></div>
+            <div class="line total"><span>Lucro:</span> <span id="sh-lucro">R$ 0,00</span></div>
+            <div class="line"><span>Margem Real:</span> <span id="sh-margem">0%</span></div>
         </div>
 
         <div class="card ml">
             <h2>Mercado Livre <span class="badge">Anúncio Clássico</span></h2>
-            <div class="row"><span>Comissão (~14%):</span> <span id="ml-comissao">R$ 0,00</span></div>
-            <div class="row"><span>Taxa Fixa (&lt; R$79):</span> <span id="ml-fixa">R$ 0,00</span></div>
-            <div class="row"><span>Impostos:</span> <span id="ml-imp">R$ 0,00</span></div>
-            <div class="row total"><span>Lucro Líquido:</span> <span id="ml-lucro">R$ 0,00</span></div>
-            <div class="row"><span>Margem Real:</span> <span id="ml-margem">0%</span></div>
+            <div class="line"><span>Comissão (~14%):</span> <span id="ml-comissao">R$ 0,00</span></div>
+            <div class="line"><span>Taxa Fixa (< R$79):</span> <span id="ml-fixa">R$ 0,00</span></div>
+            <div class="line"><span>Impostos:</span> <span id="ml-imp">R$ 0,00</span></div>
+            <div class="line total"><span>Lucro:</span> <span id="ml-lucro">R$ 0,00</span></div>
+            <div class="line"><span>Margem Real:</span> <span id="ml-margem">0%</span></div>
         </div>
 
         <div class="card amazon">
             <h2>Amazon <span class="badge">Plano Profissional</span></h2>
-            <div class="row"><span>Comissão (~15%):</span> <span id="am-comissao">R$ 0,00</span></div>
-            <div class="row"><span>Taxa Fixa:</span> <span>R$ 0,00</span></div>
-            <div class="row"><span>Impostos:</span> <span id="am-imp">R$ 0,00</span></div>
-            <div class="row total"><span>Lucro Líquido:</span> <span id="am-lucro">R$ 0,00</span></div>
-            <div class="row"><span>Margem Real:</span> <span id="am-margem">0%</span></div>
+            <div class="line"><span>Comissão (~15%):</span> <span id="am-comissao">R$ 0,00</span></div>
+            <div class="line"><span>Taxa Fixa:</span> <span>R$ 0,00</span></div>
+            <div class="line"><span>Impostos:</span> <span id="am-imp">R$ 0,00</span></div>
+            <div class="line total"><span>Lucro:</span> <span id="am-lucro">R$ 0,00</span></div>
+            <div class="line"><span>Margem Real:</span> <span id="am-margem">0%</span></div>
         </div>
 
         <div class="card tiktok">
             <h2>TikTok Shop <span class="badge">Padrão</span></h2>
-            <div class="row"><span>Comissão (~6% + 2%):</span> <span id="tt-comissao">R$ 0,00</span></div>
-            <div class="row"><span>Taxa Fixa:</span> <span>R$ 2,00</span></div>
-            <div class="row"><span>Impostos:</span> <span id="tt-imp">R$ 0,00</span></div>
-            <div class="row total"><span>Lucro Líquido:</span> <span id="tt-lucro">R$ 0,00</span></div>
-            <div class="row"><span>Margem Real:</span> <span id="tt-margem">0%</span></div>
+            <div class="line"><span>Comissão (~6% + 2%):</span> <span id="tt-comissao">R$ 0,00</span></div>
+            <div class="line"><span>Taxa Fixa:</span> <span id="tt-fixa">R$ 2,00</span></div>
+            <div class="line"><span>Impostos:</span> <span id="tt-imp">R$ 0,00</span></div>
+            <div class="line total"><span>Lucro:</span> <span id="tt-lucro">R$ 0,00</span></div>
+            <div class="line"><span>Margem Real:</span> <span id="tt-margem">0%</span></div>
         </div>
+    </div>
+
+    <div class="share-box">
+        <button class="btn-whatsapp" onclick="shareWhatsApp()">
+            Compartilhar Cálculo no WhatsApp
+        </button>
     </div>
 
     <div class="affiliate-box">
@@ -140,68 +162,26 @@
 
     <div class="seo-content">
         <h3>Como calcular o preço de venda nos marketplaces sem ter prejuízo?</h3>
-        <p>Vender na internet exige atenção às taxas de intermediação e custos fixos por pedido. Enquanto a Shopee cobra comissão padrão somada à taxa fixa por item vendido, o Mercado Livre aplica tarifas variáveis por categoria e custo fixo para produtos abaixo de R$ 79,00.</p>
-        <p>Use esta calculadora gratuita sempre que for cadastrar um novo produto para comparar onde sua margem líquida é maior antes de definir o preço final.</p>
+        <p>Vender na internet exige atenção às tarifas de intermediação, custos fixos por pedido e impostos para não acabar pagando para vender. Cada plataforma possui regras próprias que impactam diretamente a sua margem líquida:</p>
+        <ul>
+            <li><strong>Shopee:</strong> Cobra comissão de 20% (com programa de Frete Grátis) mais taxa fixa de R$ 4,50 por item vendido.</li>
+            <li><strong>Mercado Livre:</strong> Aplica comissão variável por categoria (média de 14% no anúncio Clássico), além de custo fixo de R$ 6,00 por unidade para itens abaixo de R$ 79,00.</li>
+            <li><strong>Amazon e TikTok Shop:</strong> Trabalham com comissões competitivas (cerca de 15% na Amazon e a partir de 6% + 2% no TikTok Shop), sendo ótimas opções para aumentar seu lucro.</li>
+        </ul>
+        <p>Use esta calculadora gratuita sempre que for cadastrar um novo produto ou montar kits para comparar onde sua margem líquida é maior antes de definir o preço final.</p>
     </div>
 
     <footer>
-        *Valores estimados com base nas tarifas médias padrão das plataformas. Sempre confira a categoria exata do seu produto.
+        *Valores estimados com base nas tarifas médias padrão das plataformas. Sempre verifique a categoria exata do seu produto antes de precificar.
     </footer>
 </div>
 
 <script>
-    function formatarMoeda(valor) {
-    return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-}
+    function formatMoney(val) {
+        return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
 
-function atualizarCard(prefixo, lucro, preco) {
-    const elLucro = document.getElementById(prefixo + '-lucro');
-    const elMargem = document.getElementById(prefixo + '-margem');
-    const margem = preco > 0 ? (lucro / preco) * 100 : 0;
-
-    elLucro.textContent = formatarMoeda(lucro);
-    elMargem.textContent = margem.toFixed(1) + '%';
-
-    elLucro.className = lucro >= 0 ? 'profit-pos' : 'profit-neg';
-    elMargem.className = lucro >= 0 ? 'profit-pos' : 'profit-neg';
-}
-
-function calcular() {
-    const preco = parseFloat(document.getElementById('preco').value) || 0;
-    const custo = parseFloat(document.getElementById('custo').value) || 0;
-    const impPerc = parseFloat(document.getElementById('imposto').value) || 0;
-    const valorImposto = preco * (impPerc / 100);
-
-    let shCom = Math.min(preco * 0.20, 100);
-    let shFixa = preco > 0 ? 4.00 : 0;
-    let shLucro = preco - custo - valorImposto - shCom - shFixa;
-    document.getElementById('sh-comissao').textContent = formatarMoeda(shCom);
-    document.getElementById('sh-imp').textContent = formatarMoeda(valorImposto);
-    atualizarCard('sh', shLucro, preco);
-
-    let mlCom = preco * 0.14;
-    let mlFixa = (preco > 0 && preco < 79) ? 6.00 : 0;
-    let mlLucro = preco - custo - valorImposto - mlCom - mlFixa;
-    document.getElementById('ml-comissao').textContent = formatarMoeda(mlCom);
-    document.getElementById('ml-fixa').textContent = formatarMoeda(mlFixa);
-    document.getElementById('ml-imp').textContent = formatarMoeda(valorImposto);
-    atualizarCard('ml', mlLucro, preco);
-
-    let amCom = preco * 0.15;
-    let amLucro = preco - custo - valorImposto - amCom;
-    document.getElementById('am-comissao').textContent = formatarMoeda(amCom);
-    document.getElementById('am-imp').textContent = formatarMoeda(valorImposto);
-    atualizarCard('am', amLucro, preco);
-
-    let ttCom = preco * 0.08;
-    let ttFixa = preco > 0 ? 2.00 : 0;
-    let ttLucro = preco - custo - valorImposto - ttCom - ttFixa;
-    document.getElementById('tt-comissao').textContent = formatarMoeda(ttCom);
-    document.getElementById('tt-imp').textContent = formatarMoeda(valorImposto);
-    atualizarCard('tt', ttLucro, preco);
-}
-
-calcular();
-        </script><script data-cfasync="false" src="https://bauval.org/14/759fa0e2778fed9f3ad6ee9882e33226"></script>
-</body>
-</html>
+    function updateCard(prefix, profit, price) {
+        const elProfit = document.getElementById(prefix + '-lucro');
+        const elMargin = document.getElementById(prefix + '-margem');
+    
