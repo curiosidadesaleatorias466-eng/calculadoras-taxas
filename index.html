@@ -59,9 +59,9 @@
         }
         .btn-whatsapp {
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            background-color: var(--whatsapp); color: #ffffff; text-decoration: none;
+            background-color: var(--whatsapp); color: #ffffff; border: none;
             padding: 14px 24px; border-radius: 8px; font-size: 1rem; font-weight: bold;
-            box-shadow: 0 4px 6px -1px rgba(37, 211, 102, 0.3);
+            cursor: pointer; box-shadow: 0 4px 6px -1px rgba(37, 211, 102, 0.3);
             transition: opacity 0.2s;
         }
         .btn-whatsapp:hover { opacity: 0.9; }
@@ -149,9 +149,9 @@
     </div>
 
     <div class="share-box">
-        <a id="btn-wpp" class="btn-whatsapp" href="https://whatsapp.com">
+        <button type="button" class="btn-whatsapp" onclick="compartilharResultado()">
             Compartilhar Cálculo no WhatsApp
-        </a>
+        </button>
     </div>
 
     <div class="affiliate-box">
@@ -177,4 +177,5 @@
 </div>
 
 <script>
+    function formatMoney(val) {
     
